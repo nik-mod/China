@@ -1,0 +1,2 @@
+    Current AC Power Setting Index: 0x00002a30
+    Current AC Power Setting Index: 0x000000b4

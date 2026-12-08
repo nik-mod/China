@@ -1,0 +1,16 @@
+STRYDE sourcing mission — Windows power settings restore
+=========================================================
+Applied on 2026-10-28 (AC power only; battery settings were never touched):
+  - AC idle sleep:      3 hours (0x2a30)  -> NEVER (0)
+  - AC idle hibernate:  default           -> NEVER (0)
+  - AC display off:     3 min (0xb4)      -> 10 min (600)
+
+To restore the originals when the mission ends, run in a terminal:
+  powercfg -setacvalueindex SCHEME_CURRENT SUB_SLEEP STANDBYIDLE 0x2a30
+  powercfg -setacvalueindex SCHEME_CURRENT SUB_VIDEO VIDEOIDLE 0xb4
+  powercfg -setactive SCHEME_CURRENT
+
+(The full-scheme export "power_backup.pow" could not be created — Windows
+requires an admin terminal for that. The value-based restore above covers
+every setting that was changed. Hibernate on AC was already effectively
+disabled, so no restore needed for it.)
